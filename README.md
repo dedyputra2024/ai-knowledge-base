@@ -6,6 +6,7 @@
 ![Sanity CMS](https://img.shields.io/badge/Sanity-v4_Embedded-f03e2f?logo=sanity)
 ![Supabase pgvector](https://img.shields.io/badge/Supabase-pgvector-3ecf8e?logo=supabase)
 ![Vercel AI SDK](https://img.shields.io/badge/Vercel_AI_SDK-v7-000000)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 An enterprise technical documentation portal and conversational **Retrieval-Augmented Generation (RAG)** support engine built with the modern **US Industry Tech Stack** (Next.js 15 App Router, TypeScript strict mode, Sanity Schema-as-Code, Supabase `pgvector`, and Vercel AI SDK streaming).
 
@@ -34,6 +35,22 @@ flowchart LR
         GATE -->|Yes| STREAM["Vercel AI SDK streamText()<br/>UIMessage + Citation Cards"]
     end
 ```
+
+---
+
+## Screenshots
+
+### 1. Enterprise Knowledge Base Homepage
+![Homepage](screenshots/01-homepage.png)
+
+### 2. 3-Column Technical Documentation Reader
+![3-Column Docs Reader](screenshots/02-docs-3column.png)
+
+### 3. Streaming AI Assistant with Inline Citations
+![AI Assistant Citations](screenshots/03-ai-assistant-citations.png)
+
+### 4. Interactive Hybrid Search & RAG Playground
+![RAG Playground](screenshots/04-rag-playground.png)
 
 ---
 
@@ -125,7 +142,31 @@ npm run test:e2e     # Playwright Chromium End-to-End tests
 
 ---
 
+## Environment Variables (`.env.example`)
+
+When omitted, the application runs cleanly in **Zero-Config Hybrid Demo Mode**. Populate `.env.local` to enable live external services:
+
+| Variable | Default / Example | Description |
+| :--- | :--- | :--- |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | *(empty)* | Sanity project ID from `sanity.io/manage` |
+| `NEXT_PUBLIC_SANITY_DATASET` | `production` | Sanity dataset name |
+| `NEXT_PUBLIC_SANITY_API_VERSION` | `2025-10-01` | Sanity API version date |
+| `SANITY_API_READ_TOKEN` | *(empty)* | Read token for authenticated Sanity GROQ queries |
+| `SANITY_WEBHOOK_SECRET` | *(empty)* | HMAC secret for validating `/api/webhooks/sanity` requests |
+| `NEXT_PUBLIC_SUPABASE_URL` | *(empty)* | Supabase project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | *(empty)* | Supabase service role key for vector upsert & RPC |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | *(empty)* | Google Gemini API key (provide at least one AI provider) |
+| `OPENAI_API_KEY` | *(empty)* | OpenAI API key (alternative AI provider) |
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE) © 2026 Dedy Saputra.
+
+---
+
 ## Author
 
-**Dedy Saputra** — Master of Information Technology (S2 TI) & Software Engineer  
+**Dedy Saputra** — Master of Information Technology (S2 TI) & Software Engineer
 GitHub: [@dedyputra2024](https://github.com/dedyputra2024)
